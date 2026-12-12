@@ -1,4 +1,4 @@
-import {Locator, Page} from "@playwright/test";
+import {Locator, Page,expect} from "@playwright/test";
 import {BasePage} from "./basePage";
 
 
@@ -11,7 +11,7 @@ export class ProductPage extends BasePage {
     private shoppingCartLink: Locator;
     private hamburgerMenu: Locator;
     private logoutButton: Locator;
-    private productList: Locator; 
+    private productItem: Locator; 
     private productImage: Locator;
     private productSortDropdown: Locator;  
 
@@ -25,10 +25,13 @@ export class ProductPage extends BasePage {
         this.shoppingCartLink = page.locator('.shopping_cart_link');
         this.hamburgerMenu = page.locator('#react-burger-menu-btn');
         this.logoutButton = page.locator('#logout_sidebar_link');
-        this.productList = page.locator('.inventory_list');
+        this.productItem = page.locator('.inventory_item');
         this.productImage = page.locator('.inventory_item_img');
-        this.productSortDropdown = page.locator('.product_sort_container');
-    
+        this.productSortDropdown = page.locator('.product_sort_container');    
+    }
+
+    getProductItems(): Locator {
+        return this.productItem;
     }
 
     // check product page is loaded by checking the title is visible
@@ -37,7 +40,11 @@ export class ProductPage extends BasePage {
         return txt?.trim() === 'Products';
     }
 
-    // adda product to thecart by index
+    async getProductNames(): Promise<string[]> {
+    return await this.productName.allTextContents();
+}
+
+    // adda product to the cart by index
     async addProductToCartByIndex(index : number): Promise<void> {
         const addToCartButtons = await this.addToCartButton.elementHandles();
         if (index < addToCartButtons.length) {
@@ -48,7 +55,7 @@ export class ProductPage extends BasePage {
         }
     }
 
-    //add aproduct to the cart by name
+    //add a product to the cart by name
     async addProductToCartName(productName: string)  {
         //const productLocator =this.productList.locator(`.inventory_item_name:has-text("${productName}")`);
         const productLocator = this.page.locator('.inventory_item').filter({ has: this.page.getByText(productName) });
@@ -89,7 +96,7 @@ export class ProductPage extends BasePage {
     }
 
     // sort products by option
-    async sortProductsBy(option : string) {
+    async sortProductsBy(option : string) :Promise<void>{
         await this.productSortDropdown.selectOption({ label: option});
     }
 

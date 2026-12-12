@@ -11,8 +11,8 @@ export class LoginPage extends BasePage{
 
     constructor(page:Page) {
         super(page);
-         this.usernameInput = page.locator('#user-name');
-        //this.usernameInput = page.getByPlaceholder('Username');
+        //this.usernameInput = page.locator('#user-name');
+        this.usernameInput = page.getByPlaceholder('Username');
         this.passwordInput = page.locator('#password');
         //this.passwordInput = page.getByPlaceholder('Password');
         this.loginButton = page.locator('#login-button');
@@ -21,7 +21,7 @@ export class LoginPage extends BasePage{
         this.swaglabsLogo = page.locator('div.login_logo');
     }
 
-    async logn(userType: string): Promise<void>{
+    async login(userType: string): Promise<void>{
         const Credentials = getCredentials(userType);
         await this.usernameInput.fill(Credentials.username);
         await this.passwordInput.fill(Credentials.password);
