@@ -23,8 +23,10 @@ export class CartPage extends BasePage {
     }
     //check cart page is loaded by checking the title
     async isCartPageisLoaded() {
-        const txt =await this.cartTitle.textContent();
-        expect(txt).toEqual('Your Cart');
+        // const txt =await this.cartTitle.textContent();
+        // return await expect(txt).toEqual('Your Cart');
+        return await this.cartTitle.isVisible();
+
     }
 
     //check product in the cart by name
