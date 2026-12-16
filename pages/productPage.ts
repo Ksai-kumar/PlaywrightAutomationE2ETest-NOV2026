@@ -58,14 +58,14 @@ export class ProductPage extends BasePage {
     //add a product to the cart by name
     async addProductToCartName(productName: string)  {
         //const productLocator =this.productList.locator(`.inventory_item_name:has-text("${productName}")`);
-        const productLocator = this.page.locator('.inventory_item').filter({ has: this.page.getByText(productName) });
+        const productLocator = this.productItem.filter({ has: this.page.getByText(productName) });
         const addToCartButton = productLocator.getByRole('button', { name: 'Add to cart' });
         await addToCartButton.click();
     }
 
     //remove a productfrom the cart by name
     async removeProductFromCartByName(productName: string) {
-        const productLocator = this.page.locator('.inventory_item').filter({ has: this.page.getByText(productName) });
+        const productLocator = this.productItem.filter({ has: this.page.getByText(productName) });
         const removeCartButton = productLocator.getByRole('button', { name: 'Remove' });
         await removeCartButton.click();
     }
@@ -89,10 +89,28 @@ export class ProductPage extends BasePage {
         return cartCount? parseInt(cartCount.trim()) : 0; //parseint means string convert to integer
     }
 
-    //logout from the application
-    async logout() {
-        await this.hamburgerMenu.click()
-        await this.logoutButton.click();
+    // Logout from the application
+    async logout(): Promise<void> {
+
+        // Check whether the page is still available
+        if (this.page.isClosed()) {
+            console.log('Page already closed. Skipping logout.');
+            return;
+        }
+
+        // Check whether hamburger menu is available
+        if (await this.hamburgerMenu.isVisible().catch(() => false)) {
+            await this.hamburgerMenu.click();
+
+            // Verify logout link
+            await expect(this.logoutButton).toBeVisible();
+            await this.logoutButton.click();
+            console.log('Successfully logged out.');
+
+        } else {
+            console.log('Hamburger menu not available. Skipping logout.');
+        }
+
     }
 
     // sort products by option
