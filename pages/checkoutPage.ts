@@ -19,7 +19,7 @@ export class CheckoutPage extends BasePage{
         this.checkoutTitle= page.locator('.title');
         this.firstName= page.locator('#first-name');
         this.lastName= page.getByPlaceholder('Last Name');
-        this.postalCode= page.locator('[data-test="lastName"]');
+        this.postalCode= page.locator('#postal-code');
         this.continueButton=  page.locator('#continue');
         this.cancelButton= page.getByRole('button', { name: 'Cancel' });
         this.finishButton= page.getByText('Finish');
@@ -29,34 +29,34 @@ export class CheckoutPage extends BasePage{
     }
 
     //checkig checkout page is loaded or not
-    async isCheckoutPageIsVisible() {
-        const txt= await this.checkoutTitle.textContent();
-        await expect(txt).toEqual("Checkout: Your Information");
+    async isCheckoutPageIsVisible(): Promise<boolean> {
+        const txt = await this.checkoutTitle.textContent();
+        return txt?.trim() === 'Checkout: Your Information';
     }
 
-    async fillCheckoutInformation(firstName: string, lastName: string,postalCode:string) {
+    async fillCheckoutInformation(firstName: string, lastName: string,postalCode:string): Promise<void>{
         await this.firstName.fill(firstName)
         await this.lastName.fill(lastName);
         await this.postalCode.fill(postalCode);
     }
 
     //click the continue button 
-    async clickContinueButton() {
+    async clickContinueButton(): Promise<void> {
         await this.continueButton.click();
     }
 
     //click the cancel button
-    async clickCancelButton() {
+    async clickCancelButton(): Promise<void> {
         await this.cancelButton.click();
     }
 
     // click the finish button
-    async clickFinishButton() {
+    async clickFinishButton(): Promise<void> {
         await this.finishButton.click();
     }
 
     //is checkout Overview page loaded by checking the title
-    async isCheckoutOverviewPageIsVisible() {
+    async isCheckoutOverviewPageIsVisible(): Promise<boolean> {
         const txt= await this.checkoutTitle.textContent();
         return txt?.trim() === "Checkout: Overview";
     }
@@ -67,13 +67,18 @@ export class CheckoutPage extends BasePage{
         return txt?.trim() === 'Checkout: Complete!';
     }
 
+    //is success page loaded by checking the success message
+    async isSuccessfullMessage(): Promise<boolean> {
+        return await this.confirmatonMessage.isVisible();
+    }
+
     //able to click back home button
-    async clickBackHomeButton()  {
+    async clickBackHomeButton(): Promise<void>  {
         await this.backHomeButton.click();
     }
 
     //able to click generate PDF order button
-    async clickGeneratePDFOrderButton()  {
+    async clickGeneratePDFOrderButton() : Promise<void> {
         await this.generatePDFOrderButton.click();
     }
 }
